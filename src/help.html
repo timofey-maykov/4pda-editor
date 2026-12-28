@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Справка · 4PDA Редактор</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header>
+<div class="tools">
+ <button id="back" aria-label="Назад" title="Назад (Alt + ←)">←</button>
+ <button id="forward" aria-label="Вперёд" title="Вперёд (Alt + →)">→</button>
+ <button id="home" title="К началу справки">4PDA Редактор <span> / Справка</span></button>
+ <button id="menu" data-icon="list" aria-controls="topics" aria-expanded="false">Разделы</button>
+</div>
+<label id="lookup"><input id="q" type="search" autocomplete="off" aria-label="Поиск по справке" placeholder="Как вернуть вкладку?"><kbd id="hint"></kbd></label>
+</header>
+<aside id="topics" aria-label="Разделы справки"></aside>
+<main id="content"><article id="article" tabindex="-1"></article></main>
+<div class="sr" id="notice" role="status"></div>
+<script src="icons.js"></script><script src="guide.js"></script><script src="help.js"></script>
+</body></html>

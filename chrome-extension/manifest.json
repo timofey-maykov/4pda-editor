@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "4PDA Редактор",
+  "version": "0.10.0",
+  "description": "Передаёт посты, шапки и цитаты в 4PDA Редактор и возвращает текст в форму Chrome без публикации.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyfanrcwTU4lXWjCUCrCARbaPXq1+YBuonHDDt1iM53n+ARky7H4nn67i7xRPFfgJEFDcVFOkIMjDlTvX5069vg1UtYAathUD8y3CNCLQqxC1Ji6h12xpEwZ8skQnpUa5Ski8i/FI6kUoZz+hs1VjP980obNKKol9vi2m3ct1TNI1BANSnvxlFxxRsUa4b6RXKNLErnO6/Y5dHTYGWRLK8nJD3XtKesJwexDUN27rZhnOz+u2q9ud+0M4leHq+fbWvyvdmMEjmKXL6I8+YN12hzLFMoDK5tfHYlx1v5L7m3J/N8vU2v08D4vtlh7UOM9myOQABmbIwTyWFYSmFjylNwIDAQAB",
+  "permissions": [
+    "contextMenus",
+    "nativeMessaging"
+  ],
+  "icons": {
+    "128": "icon.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://4pda.to/forum/*",
+        "https://4pda.ru/forum/*"
+      ],
+      "js": [
+        "forum.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

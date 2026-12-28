@@ -1,0 +1,21 @@
+{
+  "name": "4pda-editor",
+  "productName": "4PDA Редактор",
+  "description": "Редактор шапок и сообщений 4PDA с локальным и форумным предпросмотром",
+  "version": "0.10.0",
+  "private": true,
+  "main": "src/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.cjs",
+    "build": "node build.cjs"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "@electron/packager": "20.3.1",
+    "esbuild": "0.28.1"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

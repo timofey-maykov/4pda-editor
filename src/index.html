@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4PDA Редактор · Редактор шапок и сообщений</title><link rel="stylesheet" href="editor.css"><link rel="stylesheet" href="advanced.css"></head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M25.7 6.3C17.8 6.3 10.6 9.3 10.1 20.1L6.6 23.5c-1.3 1.4.6 3.3 2 2L12.8 21C18.3 21 21.6 18.8 23.6 15.9H19.8L24.7 13Q25.7 10.1 25.7 6.3ZM11 18.8Q15.2 12.6 21.5 10Q16.2 14.1 12.6 20.2ZM5.2 5.3H13V7.6H7.5V13H5.2ZM26.8 26.7H19V24.4H24.5V19H26.8Z"/></svg>4PDA Редактор</div><div id="current">Редактор шапок и сообщений</div>
+<div class="group mainActions">
+<button id="load" data-icon="folder">Открыть</button><input type="file" accept=".txt,.bbcode,.bb,.md" hidden id="input">
+<button id="save" data-icon="down">Сохранить</button>
+<button class="primary" id="copy" data-icon="copy">Копировать<span class="wide"> BBCode</span></button>
+<button id="toForum" data-icon="toForum" title="Открыть форму в Chrome без публикации" aria-label="Через Chrome"><span>Через Chrome</span></button>
+<button id="copies">Копии и снимки</button><button id="direct" title="Вход, открытие и сохранение правок на 4PDA">Форум 4PDA</button>
+</div></header>
+<div class="workspace">
+<div id="tabs" aria-label="Черновики"></div>
+<button id="newTab" title="Новый черновик (Ctrl или ⌘ + N)" aria-label="Новый черновик">+</button>
+<button id="closeEmpty" hidden title="Закрыть все пустые вкладки без своего названия, исходника и вложений">Закрыть пустые</button>
+<button id="sync" title="Связать прокрутку панелей" aria-pressed="true">Синхронно</button><button id="theme" title="Сменить оформление">Тёмная тема</button><button id="tabMenu" title="Переименовать, создать копию или закрыть">Черновик ▾</button>
+</div>
+<nav aria-label="Режим работы"><div class="switch" id="views">
+<button data-mode="split" data-icon="split" aria-pressed="true">Рядом</button>
+<button data-mode="edit" data-icon="pen">Код</button>
+<button data-mode="preview" data-icon="eye">Просмотр</button>
+<button data-mode="diff" data-icon="diff">Изменения</button></div>
+<button id="history" data-icon="history" title="Сохранить версию или открыть предыдущую">Версии</button>
+<div class="group actions"><button id="cite" title="Ответить на выбранный фрагмент">Цитировать</button><button id="files">Вложения</button><input id="uploads" type="file" multiple hidden accept=".png,.jpeg,.jpg,.webp,.gif,.log,.txt"><button id="templates">Шаблоны</button></div>
+<span id="status" role="status"></span><button id="help" data-icon="help" aria-label="Как пользоваться редактором" title="Как пользоваться"></button>
+</nav>
+<main id="main" data-mode="split">
+<section id="left" aria-label="Исходный текст">
+<div class="bar"><strong><span class="fullTitle">Редактирование сообщения</span><span class="shortTitle">BBCode</span></strong><span class="flex"></span><button id="lineNumbers" aria-pressed="true" aria-label="Номера строк">Номера строк</button><button id="jump" data-icon="list" title="Выбрать раздел в коде и в предпросмотре">Разделы</button><button id="reset" data-icon="reset">Вернуть исходник</button></div>
+<div class="bar tools" id="tools">
+</div>
+<div id="find" hidden><input aria-label="Найти в коде" id="query" placeholder="Найти в коде"><span id="found" aria-live="polite"></span><button id="prev" title="Назад (Shift + Enter)" aria-label="Предыдущее совпадение">↑</button><button id="next" title="Далее (Enter)" aria-label="Следующее совпадение">↓</button><button id="endFind">Закрыть</button><div id="replaceRow"><input id="replacement" aria-label="Заменить на" placeholder="Заменить на"><button id="replaceOne">Заменить</button><button id="replaceAll">Заменить все</button></div></div><div class="typing"><div id="gutter"></div><div id="ink" aria-hidden="true"></div><div id="compact" hidden></div><div id="mirror" aria-hidden="true" hidden></div><textarea id="source" wrap="soft" aria-label="Редактировать BBCode" spellcheck="false" autocorrect="off" autocapitalize="none"></textarea></div>
+<footer><span id="position"></span><span id="amount"></span><span class="flex"></span><button id="inspect"></button></footer>
+</section>
+<div id="divider" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Ширина редактора" aria-controls="left" aria-valuenow="42" aria-valuemin="25" aria-valuemax="70" title="Потяните для изменения ширины. Двойной щелчок вернёт исходный размер"></div>
+<section id="right" aria-label="Предпросмотр сообщения">
+<div class="bar previewBar"><div class="switch" aria-label="Источник предпросмотра"><button id="localMode" aria-pressed="true">Локально</button><button id="forumMode" aria-pressed="false">Как на 4PDA</button></div><span class="flex"></span>
+<div class="switch" id="widths"><button data-width="desktop" data-icon="desktop" title="По ширине окна" aria-pressed="true">Компьютер</button><button data-width="phone" data-icon="phone" title="Ширина до 390 пикселей">Телефон</button></div>
+</div>
+<div class="bar sub" id="localTools"><div class="switch" id="versions"><button data-v="draft" aria-pressed="true">Черновик</button><button data-v="base">Оригинал</button></div><span class="flex"></span><button id="expand" data-icon="unfold">Раскрыть всё</button></div>
+<div class="bar sub" id="liveTools" hidden><span role="status" id="liveStatus"></span><button id="liveRefresh">Обновить</button><button class="primary" id="liveSave">Сохранить на форуме…</button></div>
+<div class="canvas" id="canvas"><div id="serverPost" lang="ru" hidden></div><article id="post" lang="ru"></article></div>
+<footer><span id="count"></span><span class="flex"></span><span class="offline">Двойной щелчок по тексту откроет его в коде</span></footer>
+</section>
+<section id="changes"><div class="bar"><strong>Изменения относительно исходника</strong><span class="flex"></span><button id="return" data-icon="pen">К правкам</button></div><div id="patch"></div></section>
+</main>
+<dialog id="popup" aria-labelledby="caption"><div class="bar"><strong id="caption"></strong><span class="flex"></span><button id="close" title="Закрыть" aria-label="Закрыть" data-icon="close"></button></div><div id="contents"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="address.js"></script><script src="bbcode.js"></script><script src="icons.js"></script><script src="workspace.js"></script><script src="advanced.js"></script><script src="online.js"></script><script src="photos.js"></script><script src="productivity.js"></script><script src="live.js"></script><script src="direct.js"></script><script src="copies.js"></script><script src="editor.js"></script></body></html>
